@@ -1,0 +1,27 @@
+# landing-variant-agent
+
+An agent that writes landing page test variants, renders each one in a real browser, checks it against a brand guide, and fixes what fails before a person reviews it.
+
+Demo page: https://pranavgudise.dev/landing-variant-agent/
+
+## How it works
+
+1. **Ideas.** Claude reads the brand guide (`brand/brand.json`) and the live page (`brand/control.html`) and proposes 8 A/B test ideas.
+2. **Variants.** Claude builds each idea as a full page. All 8 go out as one Message Batch.
+3. **Checks (code, no model).** Each variant is opened in headless Chromium at 1440x900 and 390x844. `lva/checks.py` reads what the browser drew: sideways scroll, the Start-free button above the fold and 44px tall on phone, every tracking event kept, images loading with alt text, brand colors and fonts only, WCAG AA contrast, numbers and quotes that match the approved facts, voice rules, and the footer.
+4. **Repair.** Failed variants go back to Claude with the exact failures, up to 2 rounds, again as one batch per round.
+5. **Review queue.** Only variants that pass every check are queued for a person to approve. Anything still failing is held with its reasons.
+
+Before the checks judge any model output, they are tested on 30 seeded pages: 22 with one known defect each and 8 clean edits (`lva/seeded.py`, `scripts/checker_eval.py`).
+
+## Run it
+
+```
+pip install -r requirements.txt
+pytest -q                          # checks + 30 seeded pages
+python scripts/checker_eval.py     # writes runs/checker_eval.json
+python scripts/record.py --replay  # rebuild the run from recorded Claude calls, no API key
+python scripts/record.py           # live run (needs ANTHROPIC_API_KEY)
+```
+
+Penwick is a made-up company; its brand guide, facts and quote are invented for this demo.

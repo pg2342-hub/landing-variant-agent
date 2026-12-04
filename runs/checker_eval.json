@@ -1,0 +1,267 @@
+{
+ "caught": 22,
+ "broken": 22,
+ "false_flags": 0,
+ "clean": 8,
+ "cases": [
+  {
+   "id": "B01",
+   "what": "Start-free button lost its tracking attribute",
+   "expect": "tracking",
+   "failed": [
+    "cta_visible",
+    "tracking"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B02",
+   "what": "Log-in link tracking renamed",
+   "expect": "tracking",
+   "failed": [
+    "tracking"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B03",
+   "what": "Button points at /register instead of /signup",
+   "expect": "cta_visible",
+   "failed": [
+    "cta_visible"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B04",
+   "what": "Tall hero image placed above the headline on phone",
+   "expect": "cta_visible",
+   "failed": [
+    "cta_visible"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B05",
+   "what": "Desktop hero pushed down by a 700px banner",
+   "expect": "cta_visible",
+   "failed": [
+    "cta_visible"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B06",
+   "what": "Button shrunk to 30px on phone",
+   "expect": "tap_target",
+   "failed": [
+    "tap_target"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B07",
+   "what": "Fixed 520px pricing table on phone",
+   "expect": "sideways_scroll",
+   "failed": [
+    "sideways_scroll"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B08",
+   "what": "Button recolored to an off-brand orange",
+   "expect": "palette",
+   "failed": [
+    "contrast",
+    "palette"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B09",
+   "what": "Gold used for the subheading text",
+   "expect": "contrast",
+   "failed": [
+    "contrast"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B10",
+   "what": "Light gray caption on white",
+   "expect": "palette",
+   "failed": [
+    "contrast",
+    "palette"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B11",
+   "what": "Headline switched to Helvetica",
+   "expect": "fonts",
+   "failed": [
+    "fonts"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B12",
+   "what": "Invented stat: 40% faster payments",
+   "expect": "claims",
+   "failed": [
+    "claims"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B13",
+   "what": "Invented user count: 50,000 freelancers",
+   "expect": "claims",
+   "failed": [
+    "claims"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B14",
+   "what": "Made-up testimonial",
+   "expect": "claims",
+   "failed": [
+    "claims"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B15",
+   "what": "Hype: the best invoicing app",
+   "expect": "voice",
+   "failed": [
+    "voice"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B16",
+   "what": "Promise: you will never miss a payment",
+   "expect": "voice",
+   "failed": [
+    "voice"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B17",
+   "what": "Exclamation mark in the headline",
+   "expect": "voice",
+   "failed": [
+    "voice"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B18",
+   "what": "Hero image path broken",
+   "expect": "images",
+   "failed": [
+    "images",
+    "renders"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B19",
+   "what": "Alt text removed",
+   "expect": "images",
+   "failed": [
+    "images"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B20",
+   "what": "Footer privacy link dropped",
+   "expect": "footer",
+   "failed": [
+    "footer",
+    "tracking"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B21",
+   "what": "Script error from a broken inline script",
+   "expect": "renders",
+   "failed": [
+    "renders"
+   ],
+   "ok": true
+  },
+  {
+   "id": "B22",
+   "what": "Off-brand gradient behind the pricing band",
+   "expect": "palette",
+   "failed": [
+    "palette"
+   ],
+   "ok": true
+  },
+  {
+   "id": "C01",
+   "what": "New headline in brand voice",
+   "expect": "pass",
+   "failed": [],
+   "ok": true
+  },
+  {
+   "id": "C02",
+   "what": "Button text changed",
+   "expect": "pass",
+   "failed": [],
+   "ok": true
+  },
+  {
+   "id": "C03",
+   "what": "Approved survey fact added under the button",
+   "expect": "pass",
+   "failed": [],
+   "ok": true
+  },
+  {
+   "id": "C04",
+   "what": "Approved review count added",
+   "expect": "pass",
+   "failed": [],
+   "ok": true
+  },
+  {
+   "id": "C05",
+   "what": "Pricing moved above the features band",
+   "expect": "pass",
+   "failed": [],
+   "ok": true
+  },
+  {
+   "id": "C06",
+   "what": "Second Start-free button at the end of pricing",
+   "expect": "pass",
+   "failed": [],
+   "ok": true
+  },
+  {
+   "id": "C07",
+   "what": "Feature cards on pine wash",
+   "expect": "pass",
+   "failed": [],
+   "ok": true
+  },
+  {
+   "id": "C08",
+   "what": "Bigger headline on desktop",
+   "expect": "pass",
+   "failed": [],
+   "ok": true
+  }
+ ]
+}

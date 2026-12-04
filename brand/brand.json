@@ -1,0 +1,47 @@
+{
+  "name": "Penwick",
+  "product": "Penwick is invoicing software for freelancers. It sends invoices, chases late payments with polite reminders, and pays out through Stripe or PayPal.",
+  "note": "Penwick is a made-up company. Every fact below is invented for this demo.",
+  "goal": "More visitors start a free account (the signup_click event).",
+  "palette": {
+    "ink": "#1d2433",
+    "muted": "#5b6475",
+    "paper": "#ffffff",
+    "mist": "#f3f5f8",
+    "rule": "#dde2ea",
+    "pine": "#2f5d50",
+    "pine-dark": "#234539",
+    "pine-wash": "#e6efeb",
+    "gold": "#e8b04b"
+  },
+  "palette_rules": [
+    "Use only the palette colors, for text, backgrounds and borders.",
+    "Gold is for small highlights and icons only, never for text on a light background.",
+    "Body text must meet WCAG AA contrast: 4.5 to 1, or 3 to 1 for large text."
+  ],
+  "fonts": {"headings": "Georgia", "body": "Arial"},
+  "voice": [
+    "Plain, calm, second person.",
+    "No exclamation marks.",
+    "No superlatives or rankings: best, #1, leading, fastest, ultimate, revolutionary, world-class.",
+    "Never promise outcomes: no guarantee, guaranteed, never miss, always on time."
+  ],
+  "approved_facts": [
+    "Free plan: up to 3 clients, no card needed.",
+    "Pro plan: $12 per month, unlimited clients, cancel anytime.",
+    "Pro has a 14-day free trial.",
+    "Used by 8,000 freelancers.",
+    "Penwick users got paid 9 days sooner on average (2025 customer survey).",
+    "Payouts through Stripe or PayPal.",
+    "Reminders go out at 3, 7 and 14 days past due.",
+    "Rated 4.8 out of 5 from 1,200 reviews."
+  ],
+  "approved_quote": {"text": "I stopped writing awkward follow-up emails. Penwick sends them for me.", "who": "Dana R., illustrator"},
+  "required": [
+    "The primary call to action is a link to /signup with data-track=\"signup_click\". It must be visible without scrolling on desktop (1440 by 900) and phone (390 by 844), and at least 44px tall on phone.",
+    "Keep every data-track attribute that is on the original page, on the same kind of element.",
+    "Every image keeps a working src and a non-empty alt.",
+    "Keep the footer with the copyright line and the privacy link.",
+    "The page must not scroll sideways on a 390px wide phone."
+  ]
+}

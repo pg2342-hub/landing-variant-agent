@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penwick: invoices for freelancers</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #1d2433; background: #ffffff; line-height: 1.5; }
+  h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; color: #1d2433; margin: 0 0 12px; }
+  a { color: #2f5d50; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  nav .logo { font-family: Georgia, serif; font-size: 22px; color: #1d2433; text-decoration: none; }
+  nav .links a { margin-left: 20px; text-decoration: none; color: #5b6475; font-size: 15px; }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
+  .hero h1 { font-size: 48px; line-height: 1.1; }
+  .hero p { font-size: 19px; color: #5b6475; margin: 0 0 24px; }
+  .cta { display: inline-block; background: #2f5d50; color: #ffffff; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-size: 17px; }
+  .cta:hover { background: #234539; }
+  .sub { font-size: 14px; color: #5b6475; margin-top: 10px; }
+  .hero img { width: 100%; height: auto; }
+  .band { background: #f3f5f8; padding: 48px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #ffffff; border: 1px solid #dde2ea; border-radius: 12px; padding: 22px; }
+  .card p { color: #5b6475; margin: 0; }
+  .quote { padding: 56px 0; text-align: center; }
+  .quote blockquote { font-family: Georgia, serif; font-size: 26px; margin: 0 auto 10px; max-width: 720px; }
+  .quote cite { color: #5b6475; font-style: normal; }
+  .pricing { padding: 0 0 56px; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .plan { border: 1px solid #dde2ea; border-radius: 12px; padding: 24px; }
+  .plan.pro { background: #e6efeb; border-color: #2f5d50; }
+  .price { font-family: Georgia, serif; font-size: 34px; }
+  footer { border-top: 1px solid #dde2ea; padding: 24px 0; color: #5b6475; font-size: 14px; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 16px; gap: 24px; }
+    .hero h1 { font-size: 34px; }
+    .grid3, .plans { grid-template-columns: 1fr; }
+    nav .links a.hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/">Penwick</a>
+    <div class="links">
+      <a class="hide-sm" href="#pricing" data-track="pricing_click">Pricing</a>
+      <a href="/login" data-track="login_click">Log in</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <div>
+      <h1>Invoices that chase themselves</h1>
+      <p>Send an invoice in a minute. Penwick sends polite reminders when it is late, so you can get back to the work.</p>
+      <a class="cta" href="/signup" data-track="signup_click">Start free</a>
+      <div class="sub">Free for up to 3 clients. No card needed.</div>
+    </div>
+    <img src="hero.svg" alt="An invoice marked as paid" width="480" height="360">
+  </section>
+</div>
+<section class="band">
+  <div class="wrap grid3">
+    <div class="card"><h3>Send in a minute</h3><p>Pick a client, add your hours, and send. Penwick keeps your rates and tax details.</p></div>
+    <div class="card"><h3>Reminders on autopilot</h3><p>Polite reminders go out at 3, 7 and 14 days past due, in your name.</p></div>
+    <div class="card"><h3>Paid your way</h3><p>Clients pay by card or bank. Payouts land through Stripe or PayPal.</p></div>
+  </div>
+</section>
+<section class="quote wrap">
+  <blockquote>"I stopped writing awkward follow-up emails. Penwick sends them for me."</blockquote>
+  <cite>Dana R., illustrator</cite>
+</section>
+<section class="pricing wrap" id="pricing">
+  <h2>Pricing</h2>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><div class="price">$0</div><p>Up to 3 clients. Reminders included.</p></div>
+    <div class="plan pro"><h3>Pro</h3><div class="price">$12 / month</div><p>Unlimited clients. 14-day free trial, cancel anytime.</p></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">© 2026 Penwick · <a href="/privacy" data-track="privacy_click">Privacy</a></div>
+</footer>
+</body>
+</html>
