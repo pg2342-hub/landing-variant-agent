@@ -22,8 +22,27 @@ PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, PRICE_CACHE_WRITE = 4.0 / 1e6, 20.0 / 1e6
 RUNS = Path(__file__).resolve().parents[1] / "runs" / "claude"
 
 
-def system_prompt() -> str:
+def run_dir(mode: str) -> Path:
+    return RUNS if mode == "brand_guide" else RUNS / mode
+
+
+MODES = ("brand_guide", "page_only")
+
+
+def system_prompt(mode: str = "brand_guide") -> str:
     brand = load_brand()
+    if mode == "page_only":
+        return (
+            "You are the conversion agent for a website. You propose A/B test ideas for its landing page "
+            "and build each one as a complete variant of the page. A person on the customer's team approves "
+            "every variant before it goes live.\n\n"
+            "Build rules for every variant:\n"
+            "- Return one complete, self-contained HTML document. Inline all CSS. No external fonts, scripts, "
+            "stylesheets or images; the only image file available is hero.svg, next to the page.\n"
+            "- Change what the idea needs and leave the rest of the page working as it was.\n\n"
+            "PRODUCT\n" + brand["product"] + "\nGOAL\n" + brand["goal"] + "\n\n"
+            "ORIGINAL PAGE (control.html)\n" + control_html()
+        )
     return (
         "You are the conversion agent for a website. You propose A/B test ideas for its landing page "
         "and build each one as a complete variant of the page. A person on the customer's team approves "
@@ -65,14 +84,15 @@ def variant_prompt(idea: dict) -> str:
         "\n\nReturn the full HTML in html, and one or two sentences in summary on what you changed."
 
 
-def repair_prompt(idea: dict, html: str, findings: list[dict]) -> str:
+def repair_prompt(idea: dict, html: str, findings: list[dict], mode: str = "brand_guide") -> str:
     lines = "\n".join(f"- [{f['check']}] {f['where']}: {f['detail']}" for f in findings)
+    guide = ("\n\nThe checks enforce this brand guide (JSON):\n" + json.dumps(load_brand(), indent=1)) if mode == "page_only" else ""
     return (
         "A variant you built failed the pre-launch checks. Fix every problem below and keep the test idea "
         "intact. Change only what the fixes need.\n\n"
         "Test idea:\n" + json.dumps(idea, indent=1) + "\n\nFailed checks:\n" + lines +
         "\n\nCurrent variant HTML:\n" + html +
-        "\n\nReturn the full fixed HTML in html, and one sentence in summary on what you fixed."
+        "\n\nReturn the full fixed HTML in html, and one sentence in summary on what you fixed." + guide
     )
 
 
@@ -88,11 +108,12 @@ def _cost(u, batch: bool) -> float:
 
 
 class ClaudeLLM:
-    def __init__(self):
+    def __init__(self, mode: str = "brand_guide"):
         import anthropic
 
         self.client = anthropic.Anthropic()
-        self.system = [{"type": "text", "text": system_prompt(), "cache_control": {"type": "ephemeral"}}]
+        self.mode = mode
+        self.system = [{"type": "text", "text": system_prompt(mode), "cache_control": {"type": "ephemeral"}}]
         self.calls: dict = {}
 
     def _params(self, schema: dict, payload: str) -> dict:
@@ -146,14 +167,16 @@ class ClaudeLLM:
                                                 "batch": True, "cost_usd": 0.0, "usage": {}}
         return {cid: self.calls[key(kind, p)]["out"] for cid, p in payloads.items()}
 
-    def save(self, path: Path = RUNS / "calls.json") -> None:
+    def save(self, path: Path | None = None) -> None:
+        path = path or run_dir(self.mode) / "calls.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(self.calls, indent=1, ensure_ascii=False))
 
 
 class ReplayLLM:
-    def __init__(self, path: Path = RUNS / "calls.json"):
-        self.calls = json.loads(path.read_text())
+    def __init__(self, mode: str = "brand_guide"):
+        self.mode = mode
+        self.calls = json.loads((run_dir(mode) / "calls.json").read_text())
 
     def call(self, kind: str, schema: dict, payload: str) -> dict:
         k = key(kind, payload)

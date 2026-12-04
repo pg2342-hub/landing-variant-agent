@@ -1,5 +1,10 @@
 name: live
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: extra args for record.py (e.g. --page-only)
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -11,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
-      - run: python scripts/record.py
+      - run: python scripts/record.py ${{ inputs.args }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: commit run

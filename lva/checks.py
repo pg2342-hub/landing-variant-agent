@@ -36,6 +36,12 @@ CHECKS = {
     "footer": "Footer and privacy link kept",
 }
 
+SHORT = {
+    "renders": "Script errors", "sideways_scroll": "Sideways scroll", "cta_visible": "Button above fold",
+    "tap_target": "Tap size", "tracking": "Tracking", "images": "Images", "palette": "Colors", "fonts": "Fonts",
+    "contrast": "Contrast", "claims": "Facts and quotes", "voice": "Voice", "footer": "Footer",
+}
+
 BANNED = re.compile(
     r"\b(best|#1|number one|leading|fastest|ultimate|revolutionary|world[- ]class|guarantee[ds]?|"
     r"never miss|always on time)\b|#1",
@@ -207,8 +213,8 @@ class Checker:
         data = page.evaluate(PROBE)
         if self.shots_dir is not None:
             self.shots_dir.mkdir(parents=True, exist_ok=True)
-            out = self.shots_dir / f"{f.stem}-{vp}.png"
-            page.screenshot(path=str(out), full_page=False)
+            out = self.shots_dir / f"{f.stem}-{vp}.jpg"
+            page.screenshot(path=str(out), full_page=False, type="jpeg", quality=72)
             self._last_shot = out
         page.close()
         errors = [e for e in errors if "net::ERR_FAILED" not in e or "hero" in e]

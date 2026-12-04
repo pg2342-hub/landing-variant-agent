@@ -41,7 +41,7 @@ def run(llm, checker: Checker, log=print) -> dict:
         if not failing or rnd == REPAIR_ROUNDS:
             break
         fixes = llm.batch("repair", L.PAGE_SCHEMA, {
-            vid: L.repair_prompt(by_id[vid], current[vid]["html"], f) for vid, f in failing.items()})
+            vid: L.repair_prompt(by_id[vid], current[vid]["html"], f, llm.mode) for vid, f in failing.items()})
         for vid, out in fixes.items():
             if "error" in out:
                 trace[vid]["rounds"].append({"stage": f"repair {rnd + 1}", "error": out["error"]})

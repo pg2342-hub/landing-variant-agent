@@ -4,6 +4,8 @@ Run in GitHub Actions with ANTHROPIC_API_KEY (workflow "live").
 
   python scripts/record.py            live run (one ideas call, then one Message Batch per round)
   python scripts/record.py --replay   rebuild run.json from the recorded calls, no API calls
+  add --page-only for the comparison run: Claude sees the page and product but not the brand guide
+  (the guide reaches it only through failed checks during repair); output in runs/claude/page_only/
 """
 
 from __future__ import annotations
@@ -17,7 +19,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lva import agent, llm as L  # noqa: E402
 from lva.checks import Checker  # noqa: E402
 
-OUT = L.RUNS
 
 
 def usage(calls: dict) -> dict:
@@ -31,14 +32,17 @@ def usage(calls: dict) -> dict:
 
 def main() -> None:
     replay = "--replay" in sys.argv
-    llm = L.ReplayLLM() if replay else L.ClaudeLLM()
+    mode = "page_only" if "--page-only" in sys.argv else "brand_guide"
+    out = L.run_dir(mode)
+    llm = L.ReplayLLM(mode) if replay else L.ClaudeLLM(mode)
     with Checker() as ck:
         res = agent.run(llm, ck)
     if not replay:
         llm.save()
     res["usage"] = usage(llm.calls)
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "run.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    res["mode"] = mode
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "run.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     print(json.dumps(res["usage"]))
     for v in res["variants"]:
         print(v["id"], v["status"], [(r["stage"], r.get("failed")) for r in v["rounds"]])
