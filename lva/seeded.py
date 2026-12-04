@@ -56,6 +56,7 @@ CASES = [
     ("C05", "Pricing moved above the features band", lambda h: _move_pricing(h), None),
     ("C06", "Second Start-free button at the end of pricing", _sub("cancel anytime.</p></div>\n  </div>", 'cancel anytime.</p></div>\n  </div>\n  <p><a class="cta" href="/signup" data-track="signup_click">Start free</a></p>'), None),
     ("C07", "Feature cards on pine wash", _css(".band{background:#e6efeb}"), None),
+    ("C09", "Numbered how-it-works steps", _sub('<div class="card"><h3>Send in a minute</h3>', '<div class="card"><div>1</div><h3>2. Send in a minute</h3>'), None),
     ("C08", "Bigger headline on desktop", _css("@media (min-width:761px){.hero h1{font-size:56px}}"), None),
 ]
 

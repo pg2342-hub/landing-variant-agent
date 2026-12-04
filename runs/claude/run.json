@@ -222,5 +222,6 @@
    "cache_write": 6867
   },
   "model": "claude-opus-5-5"
- }
+ },
+ "mode": "brand_guide"
 }

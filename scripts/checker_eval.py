@@ -1,4 +1,4 @@
-"""Test the checks on 30 seeded pages (22 with one known defect, 8 clean edits) before trusting them.
+"""Test the checks on 31 seeded pages (22 with one known defect, 9 clean edits) before trusting them.
 Writes runs/checker_eval.json. No model calls."""
 
 from __future__ import annotations

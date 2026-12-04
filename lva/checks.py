@@ -326,7 +326,9 @@ class Checker:
 
     def _text(self, d, add):
         text = d["text"]
-        for n in NUM.findall(text):
+        # Step markers ("1", "2." alone on a line, or "1. " at the start of one) are labels, not claims.
+        counted = "\n".join(re.sub(r"^\s*\d{1,2}\.?(\s+|$)", "", ln) for ln in text.split("\n"))
+        for n in NUM.findall(counted):
             k = n.replace(",", "").rstrip(".")
             if k not in self.nums:
                 i = text.find(n)

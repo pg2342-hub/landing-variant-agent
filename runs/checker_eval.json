@@ -2,7 +2,7 @@
  "caught": 22,
  "broken": 22,
  "false_flags": 0,
- "clean": 8,
+ "clean": 9,
  "cases": [
   {
    "id": "B01",
@@ -252,6 +252,13 @@
   {
    "id": "C07",
    "what": "Feature cards on pine wash",
+   "expect": "pass",
+   "failed": [],
+   "ok": true
+  },
+  {
+   "id": "C09",
+   "what": "Numbered how-it-works steps",
    "expect": "pass",
    "failed": [],
    "ok": true
