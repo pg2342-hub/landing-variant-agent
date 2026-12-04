@@ -18,7 +18,7 @@ from pathlib import Path
 from .checks import control_html, load_brand
 
 MODEL = os.environ.get("LVA_MODEL", "claude-opus-5-5")
-PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, PRICE_CACHE_WRITE = 4.0 / 1e6, 20.0 / 1e6, 0.4 / 1e6, 5.0 / 1e6
+PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, PRICE_CACHE_WRITE = 4.0 / 1e6, 20.0 / 1e6, 0.2 / 1e6, 5.0 / 1e6
 RUNS = Path(__file__).resolve().parents[1] / "runs" / "claude"
 
 

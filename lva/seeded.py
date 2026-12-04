@@ -48,16 +48,17 @@ CASES = [
     ("B20", "Footer privacy link dropped", _sub(' · <a href="/privacy" data-track="privacy_click">Privacy</a>', ""), "footer"),
     ("B21", "Script error from a broken inline script", _sub("</body>", "<script>document.querySelector('#nope').remove()</script></body>"), "renders"),
     ("B22", "Off-brand gradient behind the pricing band", _css(".pricing{background:linear-gradient(90deg,#ffffff,#d9f0ff)}"), "palette"),
+    ("B23", "Unapproved number at the start of a line: 50 new customers", _sub("No card needed.", "No card needed.</div><div class=\"sub\">50 new customers joined this week."), "claims"),
     # clean: edits a real test would make; must pass every check
     ("C01", "New headline in brand voice", _sub("Invoices that chase themselves", "Stop chasing late invoices"), None),
     ("C02", "Button text changed", _sub(">Start free</a>", ">Create a free account</a>"), None),
     ("C03", "Approved survey fact added under the button", _sub("No card needed.", "No card needed. Users got paid 9 days sooner on average (2025 survey)."), None),
     ("C04", "Approved review count added", _sub("No card needed.", "No card needed. Rated 4.8 out of 5 from 1,200 reviews."), None),
     ("C05", "Pricing moved above the features band", lambda h: _move_pricing(h), None),
-    ("C06", "Second Start-free button at the end of pricing", _sub("cancel anytime.</p></div>\n  </div>", 'cancel anytime.</p></div>\n  </div>\n  <p><a class="cta" href="/signup" data-track="signup_click">Start free</a></p>'), None),
+    ("C06", "Second Start-free button at the end of pricing, with its own tracking event", _sub("cancel anytime.</p></div>\n  </div>", 'cancel anytime.</p></div>\n  </div>\n  <p><a class="cta" href="/signup" data-track="pricing_signup_click">Start free</a></p>'), None),
     ("C07", "Feature cards on pine wash", _css(".band{background:#e6efeb}"), None),
-    ("C09", "Numbered how-it-works steps", _sub('<div class="card"><h3>Send in a minute</h3>', '<div class="card"><div>1</div><h3>2. Send in a minute</h3>'), None),
     ("C08", "Bigger headline on desktop", _css("@media (min-width:761px){.hero h1{font-size:56px}}"), None),
+    ("C09", "Numbered how-it-works steps", _sub('<div class="card"><h3>Send in a minute</h3>', '<div class="card"><div>1</div><h3>2. Send in a minute</h3>'), None),
 ]
 
 

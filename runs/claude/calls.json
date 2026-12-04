@@ -81,7 +81,7 @@
    "cache_read": 3371,
    "cache_write": 0
   },
-  "cost_usd": 0.03367
+  "cost_usd": 0.03334
  },
  "6d418a898f364d3c": {
   "kind": "variant",
@@ -99,7 +99,7 @@
    "cache_read": 3371,
    "cache_write": 0
   },
-  "cost_usd": 0.03028
+  "cost_usd": 0.02995
  },
  "f1b31ccd76ba61f2": {
   "kind": "variant",
@@ -117,7 +117,7 @@
    "cache_read": 3371,
    "cache_write": 0
   },
-  "cost_usd": 0.0364
+  "cost_usd": 0.03606
  },
  "81f04809b0140962": {
   "kind": "variant",
@@ -153,7 +153,7 @@
    "cache_read": 3371,
    "cache_write": 0
   },
-  "cost_usd": 0.03473
+  "cost_usd": 0.03439
  },
  "e653c750e4891212": {
   "kind": "variant",
@@ -171,7 +171,7 @@
    "cache_read": 3371,
    "cache_write": 0
   },
-  "cost_usd": 0.03098
+  "cost_usd": 0.03064
  },
  "e68d609804d04e04": {
   "kind": "variant",
@@ -189,7 +189,7 @@
    "cache_read": 3371,
    "cache_write": 0
   },
-  "cost_usd": 0.02798
+  "cost_usd": 0.02765
  },
  "1f4a9e3577b6b8d0": {
   "kind": "variant",
@@ -207,6 +207,6 @@
    "cache_read": 3371,
    "cache_write": 0
   },
-  "cost_usd": 0.02673
+  "cost_usd": 0.02639
  }
 }

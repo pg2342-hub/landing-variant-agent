@@ -214,7 +214,7 @@
  "usage": {
   "calls": 9,
   "batched_calls": 8,
-  "cost_usd": 0.3318,
+  "cost_usd": 0.3295,
   "tokens": {
    "in": 2606,
    "out": 26783,

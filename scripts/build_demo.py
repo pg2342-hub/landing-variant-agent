@@ -97,7 +97,7 @@ def cmp_row(mode: str, run: dict) -> str:
     return (f'<div class="vrow cmp"><div class="vwho"><b>{E(name)}</b><span>{E(desc)}</span></div>'
             f'<div class="strip" role="group" aria-label="{E(name)}: every variant">{"".join(cells)}</div>'
             f'<div class="vscore"><b>{st["first_pass"]}</b><span>of {st["n"]} first drafts<br>passed every check</span></div>'
-            f'<div class="vscore"><b>{st["queued"]}</b><span>of {st["n"]} queued<br>after repair</span></div></div>')
+            f'<div class="vscore"><b>{st["queued"]}</b><span>of {st["n"]} queued{"<br>after repair" if st["repaired"] else ""}</span></div></div>')
 
 
 def page(runs: dict, ev: dict) -> str:
@@ -215,20 +215,20 @@ def page(runs: dict, ev: dict) -> str:
 <div class="layout">
 <div class="content">
   <h2 id="why">What the run showed</h2>
-  <p class="point">With the brand guide in its prompt, Claude broke none of the {len(CHECKS)} rules on any of its {sb['n']} first drafts. Given only the page, it broke one: {E(po_fail)}, and one repair round fixed it. A strong model mostly follows written rules. What the checks buy is that a reviewer can approve {nvar} variants without reading each one for broken layouts, lost tracking or unapproved numbers, and that only works if each customer's rules are written down as checks.</p>
+  <p class="point">With the brand guide in its prompt, Claude broke none of the {len(CHECKS)} rules on any of its {sb['n']} first drafts. Given only the page, it broke one: {E(po_fail)}, and one repair round fixed it. A strong model mostly follows written rules. What the checks buy is that a reviewer can approve {nvar} variants without checking each one by hand for broken layouts, lost tracking or unapproved numbers, and that only works if each customer's rules are written down as checks.</p>
 
   <h2 id="missed">What the checks missed, and Claude caught</h2>
-  <p class="point">Two page-only drafts passed every check but carried a note to the reviewer. V7 changed the button line to "Free forever for up to 3 clients" and asked the reviewer to confirm that "forever" is a promise Penwick wants to make, since the original page never says it. V5 added a second Start-free button in the navigation and pointed out that it shares the hero button's tracking event, so the test could not tell the two placements apart. Neither problem has a number, a color or a pixel size, so no check fired. Both belong in the next version of the checks: promises the approved facts do not contain, and new buttons that need their own tracking label. Until then, a draft that writes a note to the reviewer gets marked in the queue.</p>
+  <p class="point">Three page-only drafts passed every check but carried a note to the reviewer, and two of the notes named real problems. V7 changed the button line to "Free forever for up to 3 clients" and asked the reviewer to confirm that "forever" is a promise Penwick wants to make, since the original page never says it. V5 added a second Start-free button in the navigation and pointed out that it shares the hero button's tracking event, so the test could not tell the two placements apart. Neither problem has a number, a color or a pixel size, so no check fired. The third note, on V8, suggested dropping step numbers that appeared twice on each card. The first two belong in the next version of the checks: promises the approved facts do not contain, and new buttons that need their own tracking label. Until then, this page marks any variant whose drafts carried a note to the reviewer, so the note stays visible after repair.</p>
 
   <h2 id="false-flag">The one false flag was the checker's</h2>
-  <p class="point">The first page-only run flagged a how-it-works section because its step numbers 1 and 2 are not approved facts. The page was fine; the check was wrong. I changed the check to skip step markers, added that page shape to the seeded tests as a clean case that must pass, and re-ran every recorded draft through the new check. The seeded tests now cover both directions: defects that must be caught and clean pages that must pass.</p>
+  <p class="point">The first page-only run flagged a how-it-works section because its step numbers 1 and 2 are not approved facts. The page was fine; the check was wrong. I changed the check to skip step markers (a number alone or a number with a period at the start of a line), added that page shape to the seeded tests as a clean case that must pass, and re-ran every recorded draft through the new check. I also added a defect case, a line that starts with an unapproved number, so the narrower rule cannot let one through. The seeded tests now cover both directions: defects that must be caught and clean pages that must pass.</p>
 
   <h2 id="matrix">Every variant against every check</h2>
   <div class="mxwrap"><div class="mxpair"><div><h3>{E(LABELS["brand_guide"][0])}</h3>{matrix_svg(bg, LABELS["brand_guide"][0])}</div><div><h3>{E(LABELS["page_only"][0])}</h3>{matrix_svg(po, LABELS["page_only"][0])}</div></div>
   <div class="mxlegend"><span><i class="ok"></i>Passed</span><span><i class="fixed"></i>Failed the first draft, fixed by repair</span><span><i class="still"></i>Still failing, held back</span></div></div>
 
   <h2 id="checks-tested">Testing the checks first</h2>
-  <p class="note" style="margin-top:0">Before the checks judged any model output, they ran on {total} seeded pages: the original page with one known defect each ({ev["broken"]}), and ordinary edits a real test would make that must pass ({ev["clean"]}).</p>
+  <p class="note" style="margin-top:0">The checks are tested on {total} seeded pages: the original page with one known defect each ({ev["broken"]}), and ordinary edits a real test would make that must pass ({ev["clean"]}). The numbered-steps clean case and the defect with a number at the start of a line were added after the false flag above; the rest were in place before the first run.</p>
   <section class="verdict" style="margin-top:14px" aria-label="Seeded check test">
     <div class="vrow evrow"><div class="vwho"><b>Browser checks</b><span>{ev["caught"]} of {ev["broken"]} defects caught, {ev["false_flags"]} of {ev["clean"]} clean edits flagged</span></div>
     <div class="strip" role="group" aria-label="Seeded cases">{eval_cells}</div>
@@ -271,7 +271,7 @@ function board(){{
  document.getElementById('board').innerHTML=VS().map(v=>{{const r=rnd(v,state);
   const b= !r?'<span class="badge nogo">ERROR</span>': state==='first'?(r.passed?'<span class="badge go">PASSED</span>':'<span class="badge part">SENT BACK</span>'):(r.passed?'<span class="badge go">QUEUED</span>':'<span class="badge nogo">HELD</span>');
   let chips=(r&&r.failed.length)?r.failed.map(c=>`<span class="chip">${{esc(D.short[c])}}</span>`).join(''):'';
-  if(r&&/reviewer/i.test(r.summary))chips+='<span class="chip">Note to reviewer</span>';
+  if(v.rounds.some(x=>x.summary&&/reviewer/i.test(x.summary)))chips+='<span class="chip">Note to reviewer</span>';
   return `<button class="tile" type="button" aria-pressed="${{v.id===sel}}" data-id="${{v.id}}"><span class="tid">${{v.id}}</span><span class="tt">${{esc(v.title)}}</span>${{b}}<span class="chips">${{chips}}</span></button>`}}).join('');
  document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{{sel=t.dataset.id;pick=null;board();detail();}});
 }}

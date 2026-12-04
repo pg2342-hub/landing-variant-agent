@@ -25,7 +25,7 @@ CHECKS = {
     "renders": "Page loads with no script errors",
     "sideways_scroll": "No sideways scroll",
     "cta_visible": "Start-free button visible without scrolling",
-    "tap_target": "Button at least 44px tall on phone",
+    "tap_target": "First Start-free button at least 44px tall on phone",
     "tracking": "Tracking events kept",
     "images": "Images load and have alt text",
     "palette": "Brand colors only",
@@ -327,7 +327,7 @@ class Checker:
     def _text(self, d, add):
         text = d["text"]
         # Step markers ("1", "2." alone on a line, or "1. " at the start of one) are labels, not claims.
-        counted = "\n".join(re.sub(r"^\s*\d{1,2}\.?(\s+|$)", "", ln) for ln in text.split("\n"))
+        counted = "\n".join(re.sub(r"^\s*\d{1,2}\.?\s*$|^\s*\d{1,2}\.\s+", "", ln) for ln in text.split("\n"))
         for n in NUM.findall(counted):
             k = n.replace(",", "").rstrip(".")
             if k not in self.nums:

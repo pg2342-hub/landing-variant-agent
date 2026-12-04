@@ -1,6 +1,6 @@
 {
- "caught": 22,
- "broken": 22,
+ "caught": 23,
+ "broken": 23,
  "false_flags": 0,
  "clean": 9,
  "cases": [
@@ -208,6 +208,15 @@
    "ok": true
   },
   {
+   "id": "B23",
+   "what": "Unapproved number at the start of a line: 50 new customers",
+   "expect": "claims",
+   "failed": [
+    "claims"
+   ],
+   "ok": true
+  },
+  {
    "id": "C01",
    "what": "New headline in brand voice",
    "expect": "pass",
@@ -244,7 +253,7 @@
   },
   {
    "id": "C06",
-   "what": "Second Start-free button at the end of pricing",
+   "what": "Second Start-free button at the end of pricing, with its own tracking event",
    "expect": "pass",
    "failed": [],
    "ok": true
@@ -257,15 +266,15 @@
    "ok": true
   },
   {
-   "id": "C09",
-   "what": "Numbered how-it-works steps",
+   "id": "C08",
+   "what": "Bigger headline on desktop",
    "expect": "pass",
    "failed": [],
    "ok": true
   },
   {
-   "id": "C08",
-   "what": "Bigger headline on desktop",
+   "id": "C09",
+   "what": "Numbered how-it-works steps",
    "expect": "pass",
    "failed": [],
    "ok": true

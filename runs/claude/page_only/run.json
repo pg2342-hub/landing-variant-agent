@@ -230,7 +230,7 @@
  "usage": {
   "calls": 11,
   "batched_calls": 10,
-  "cost_usd": 0.3611,
+  "cost_usd": 0.3589,
   "tokens": {
    "in": 9438,
    "out": 29720,

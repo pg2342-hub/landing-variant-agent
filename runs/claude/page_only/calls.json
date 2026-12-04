@@ -81,7 +81,7 @@
    "cache_read": 2441,
    "cache_write": 0
   },
-  "cost_usd": 0.02679
+  "cost_usd": 0.02655
  },
  "9ed710f1714a0a64": {
   "kind": "variant",
@@ -117,7 +117,7 @@
    "cache_read": 2441,
    "cache_write": 0
   },
-  "cost_usd": 0.02509
+  "cost_usd": 0.02484
  },
  "661c5cc530dd0eec": {
   "kind": "variant",
@@ -135,7 +135,7 @@
    "cache_read": 2441,
    "cache_write": 0
   },
-  "cost_usd": 0.03128
+  "cost_usd": 0.03103
  },
  "47eb38c54605ac69": {
   "kind": "variant",
@@ -153,7 +153,7 @@
    "cache_read": 2441,
    "cache_write": 0
   },
-  "cost_usd": 0.02448
+  "cost_usd": 0.02424
  },
  "b0f266a89fdcbda1": {
   "kind": "variant",
@@ -171,7 +171,7 @@
    "cache_read": 2441,
    "cache_write": 0
   },
-  "cost_usd": 0.0264
+  "cost_usd": 0.02616
  },
  "36853efdd9981d0e": {
   "kind": "variant",
@@ -189,7 +189,7 @@
    "cache_read": 2441,
    "cache_write": 0
   },
-  "cost_usd": 0.02907
+  "cost_usd": 0.02883
  },
  "6dc3e8ac03c73bfb": {
   "kind": "variant",
@@ -207,7 +207,7 @@
    "cache_read": 2441,
    "cache_write": 0
   },
-  "cost_usd": 0.03135
+  "cost_usd": 0.03111
  },
  "52cc3411a307025d": {
   "kind": "repair",
@@ -225,7 +225,7 @@
    "cache_read": 2441,
    "cache_write": 0
   },
-  "cost_usd": 0.03412
+  "cost_usd": 0.03387
  },
  "af9bd2cc4ba81b6a": {
   "kind": "repair",
@@ -243,6 +243,6 @@
    "cache_read": 2441,
    "cache_write": 0
   },
-  "cost_usd": 0.0415
+  "cost_usd": 0.04126
  }
 }
